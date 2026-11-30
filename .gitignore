@@ -1,3 +1,4 @@
 videos/
 __pycache__/
 node_modules
+pipeline/flat/node_modules/
