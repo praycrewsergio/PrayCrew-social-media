@@ -8,8 +8,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "assets", "music", "share.m4a")
 TMP = sys.argv[1] if len(sys.argv) > 1 else "/tmp"
 SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
-TOTAL = 64.73
-BAR = (61.2 - 21.0) / 17; BEAT = BAR / 4; REVEAL = 21.0; T0 = REVEAL - 9 * BAR   # bar 9 = Johnny's answered prayer, bar 26 = end screen
+TOTAL = 72.13
+BAR = (68.6 - 28.4) / 17; BEAT = BAR / 4; REVEAL = 28.4; T0 = REVEAL - 12 * BAR   # bar 12 = Johnny's answered prayer, bar 29 = end screen
 TPB = 480
 PC = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
 def chord(n):
@@ -25,23 +25,23 @@ def note(t, d, c, n, v):
 def section(k):
     t = T0 + k * BAR
     if t < 10.3: return 'intro'
-    if k < 9: return 'build'
-    if t < 47.5: return 'groove'
-    if k < 26: return 'lift'
+    if k < 12: return 'build'
+    if k < 23: return 'groove'
+    if k < 29: return 'lift'
     return 'end'
-NBARS = 27
+NBARS = 30
 
 # soft pad before the grid starts
 for o in (50, 54, 57, 62): note(0, max(T0, 0) + 2.4, 4, o, 70)
 for k in range(NBARS):
     t = T0 + k * BAR; sec = section(k)
     name = (SAD if sec == 'drop' else PROG)[k % 4] if sec != 'end' else 'D'
-    if sec == 'lift' and k >= 24: name = ['G', 'A'][k - 24]
+    if sec == 'lift' and k >= 27: name = ['G', 'A'][k - 27]
     if t < -0.01: continue
     pc, q = chord(name); r = 50 + pc if pc < 6 else 38 + pc + 12 - 12  # keep roots around D3..C#4
     r = 50 + ((pc - 2) % 12)  # root between D3 and C#4
     if sec == 'end':
-        if k == 26:
+        if k == 29:
             for o in (-24, -12, 0, 7, 12, 16, 19, 24): note(t, 4.0, 2, r + o, 80)
             for o in (12, 16, 19, 24): note(t, 4.0, 4, r + o, 85); note(t, 4.0, 0, r + 12 + o, 70)
             note(t, 3.0, 9, 49, 100); note(t, 0.5, 9, 36, 110); note(t, 4.0, 3, r - 24, 100)
@@ -81,12 +81,12 @@ for k in range(NBARS):
     if sec == 'build':
         for i in (0, 2): note(t + i * BEAT, 0.1, 9, 36, 70)
 # riser into the reveal: snare roll + crash
-t = T0 + 8 * BAR
+t = T0 + 11 * BAR
 for i in range(16):
     note(t + 2 * BEAT + i * BEAT / 8, 0.05, 9, 38, 30 + i * 5)
 note(REVEAL, 2.5, 9, 49, 115); note(REVEAL, 0.3, 9, 36, 120)
-note(T0 + 12 * BAR, 2.0, 9, 49, 100)   # Elena's answered prayer
-note(T0 + 20 * BAR, 2.0, 9, 49, 95)    # lift: more people share
+note(T0 + 15 * BAR, 2.0, 9, 49, 100)   # Elena's answered prayer
+note(T0 + 23 * BAR, 2.0, 9, 49, 95)    # lift: more people share
 
 mid = mido.MidiFile(ticks_per_beat=TPB); tr = mido.MidiTrack(); mid.tracks.append(tr)
 tr.append(mido.MetaMessage('set_tempo', tempo=1_000_000, time=0))

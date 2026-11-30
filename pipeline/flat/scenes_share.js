@@ -50,23 +50,58 @@ const SCENES = [
       wipe(this.dur);
   } },
   { dur: 5.2, bg: C.navy, app: PORTAL, build(lang) {
-      title(T('Start with your PrayCrew\ndashboard.', 'Empieza con tu tablero\nde PrayCrew.')[lang], 300, { color: C.white });
+      title(T('Pull your numbers from\nyour PrayCrew dashboard.', 'Toma tus números de\ntu tablero de PrayCrew.')[lang], 300, { color: C.white });
       const lp = node(null, 540, 1000);
       rect(PORTAL.win.x - 30, PORTAL.win.y - 30, PORTAL.win.w + 60, PORTAL.win.h + 60, 26, '#c9d4e0', lp);
       path(`M40 ${PORTAL.win.y + PORTAL.win.h + 30} L1040 ${PORTAL.win.y + PORTAL.win.h + 30} L1000 ${PORTAL.win.y + PORTAL.win.h + 90} L80 ${PORTAL.win.y + PORTAL.win.h + 90} Z`, '#a9b7c6', lp);
       slide(lp, 0.05, 0, 120, 0.5);
       wipe(this.dur);
   } },
-  { dur: 6.6, bg: C.navy, build(lang) {
-      title(T('"In the last 30 days,\nas a congregation…"', '"En los últimos 30 días,\ncomo congregación…"')[lang], 300, { size: 70, color: C.white }, 0.1);
-      const a = node(null, 540, 760); rect(110, 560, 860, 400, 48, C.white, a);
-      const t1 = text('0', 540, 760, { size: 170, color: C.coral }, a); text(T('times we prayed', 'veces que oramos')[lang], 540, 870, { size: 50, weight: 700, color: C.navy }, a);
-      pop(a, 0.8); countUp(t1, 5000, 1.0, 2.0);
-      const b = node(null, 540, 1260); rect(110, 1060, 860, 400, 48, C.white, b);
-      const t2 = text('0', 540, 1260, { size: 170, color: C.mint }, b); text(T('new prayer requests', 'nuevas peticiones de oración')[lang], 540, 1370, { size: 50, weight: 700, color: C.navy }, b);
-      pop(b, 2.4); countUp(t2, 30, 2.6, 1.6);
-      [[150, 520], [930, 540], [140, 1520], [940, 1500]].forEach(([x, y], k) => { const h = heart(x, y, 0.6, [C.coral, C.mustard, C.mint, C.peach][k]); pop(h, 3.6 + k * 0.15); float(h, 8, 2.4, k * .3); });
-      exampleTag(540, 1640, lang, null, 3.0);
+  { dur: 7.4, bg: C.navy, build(lang) {
+      title(T('Share the numbers with\nyour congregation.', 'Comparte los números con\ntu congregación.')[lang], 230, { size: 70, color: C.white }, 0.1);
+      // big screen behind the stage
+      const scr = node(null, 540, 720); rect(110, 420, 860, 560, 30, '#0f2236', scr); rect(130, 440, 820, 520, 20, C.white, scr);
+      text(T('In the last 30 days, as a congregation…', 'En los últimos 30 días, como congregación…')[lang], 540, 510, { size: 34, weight: 700, color: C.navy, maxW: 760 }, scr);
+      const t1 = text('0', 330, 700, { size: 120, color: C.coral }, scr); text(T('times we prayed', 'veces que oramos')[lang], 330, 790, { size: 36, weight: 700, color: C.navy, maxW: 360 }, scr);
+      const t2 = text('0', 750, 700, { size: 120, color: C.mint }, scr); text(T('new prayer requests', 'nuevas peticiones')[lang], 750, 790, { size: 36, weight: 700, color: C.navy, maxW: 360 }, scr);
+      rect(538, 600, 4, 220, 2, C.slate, scr);
+      pop(scr, 0.6, 0.6); countUp(t1, 5000, 1.4, 2.0); countUp(t2, 30, 2.0, 1.6);
+      // stage + pastor
+      const stg = node(null, 540, 1320); rect(90, 1290, 900, 60, 20, C.peach, stg); slide(stg, 0.3, 0, 80);
+      const pst = person(540, 1290, 1.0, 4); slide(pst, 0.9, 0, 100);
+      const mic = node(null, 640, 1110); rect(634, 1120, 12, 170, 6, C.grey, mic); circ(640, 1108, 20, C.ink, mic); pop(mic, 1.1);
+      // congregation
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 7; c++) {
+        const x = 140 + c * 133 + (r % 2) * 66, y = 1480 + r * 120, k = r * 7 + c, g = node(null, x, y);
+        circ(x, y + 30, 40, SHIRTS[k % 8], g); circ(x, y - 18, 30, SKINS[k % 6], g); slide(g, 1.0 + k * 0.03, 0, 60, 0.4);
+      }
+      [[230, 1400], [450, 1380], [650, 1400], [860, 1390]].forEach(([x, y], k) => { const h = heart(x, y, 0.45, [C.coral, C.mustard, C.mint, C.lav][k]); pop(h, 3.8 + k * 0.2); A(h, 4.0 + k * 0.2, 3, (s, q) => { s.ty -= 160 * ease.out(q); s.o *= 1 - q * 0.7; }); });
+      exampleTag(540, 1810, lang, null, 3.4);
+      wipe(this.dur);
+  } },
+  { dur: 6.6, bg: C.cream, build(lang) {
+      title(T('…and on your livestream.', '…y en tu transmisión en vivo.')[lang], 250, { size: 72, color: C.navy }, 0.1);
+      const v = node(null, 540, 830); rect(90, 420, 900, 820, 40, C.navy, v); rect(120, 450, 840, 600, 24, '#2b4d75', v);
+      // stage inside the stream
+      rect(120, 900, 840, 150, 0, '#24456b', v);
+      const sp = person(540, 1000, 1.0, 4, v);
+      const live = node(v, 220, 500); rect(150, 475, 140, 56, 12, C.coral, live); text(T('LIVE', 'EN VIVO')[lang], 220, 503, { size: 30, color: C.white, middle: true, maxW: 120 }, live);
+      A(live, 0.8, 99, (s, q, t) => { s.o *= 0.75 + 0.25 * Math.sin(t * 5); });
+      const vw = node(v, 800, 503); rect(640, 475, 300, 56, 12, '#000', vw, { opacity: 0.35 }); const vc = text('0', 790, 515, { size: 30, color: C.white }, vw);
+      countUp(vc, 1284, 0.8, 3.0, T(' watching', ' viendo')[lang]);
+      slide(v, 0.3, 0, 120, 0.6);
+      // lower third with the numbers
+      const lt = node(null, 540, 960); rect(150, 920, 780, 100, 18, C.mustard, lt);
+      text(T('5,000 prayers · 30 new requests · last 30 days', '5,000 oraciones · 30 peticiones · últimos 30 días')[lang], 540, 970, { size: 34, color: C.navy, middle: true, maxW: 740 }, lt);
+      slide(lt, 1.4, -900, 0, 0.6);
+      // live chat under the video
+      const chat = T(['Praise God!', 'Amen!', 'Praying for Elena!', 'This is amazing'], ['¡Gloria a Dios!', '¡Amén!', '¡Orando por Elena!', '¡Qué maravilla!'])[lang];
+      chat.forEach((m, k) => { const g = node(null, 160, 1085 + k * 45); circ(150, 1085 + k * 45, 15, SHIRTS[k + 2], g);
+        text(m, 180, 1096 + k * 45, { size: 30, weight: 600, color: C.white, anchor: 'start' }, g);
+        A(g, 2.2 + k * 0.7, 99, (s, q, t) => { const age = t - (2.2 + k * 0.7); s.o *= age < 0 ? 0 : (age < 2.6 ? 1 : Math.max(0, 1 - (age - 2.6) * 2)); s.ty -= age < 0 ? 0 : Math.min(age, 2.6) * 0; }); });
+      [[860, 1150], [900, 1100], [880, 1050]].forEach(([x, y], k) => { const h = heart(x, y, 0.4, [C.coral, C.mustard, C.mint][k]); A(h, 2.4 + k * 0.6, 2.0, (s, q) => { s.ty -= 300 * q; s.o *= q > 0 ? 1 - q : 0; }); });
+      const n = node(null, 540, 1460); text(T('Let everyone see what God\nis doing through prayer.', 'Que todos vean lo que Dios\nhace a través de la oración.')[lang], 540, 1420, { size: 58, color: C.navy }, n); slide(n, 3.2, 0, 40);
+      exampleTag(540, 1700, lang, null, 3.6);
       wipe(this.dur);
   } },
   { dur: 7.0, bg: C.cream, build(lang) {
