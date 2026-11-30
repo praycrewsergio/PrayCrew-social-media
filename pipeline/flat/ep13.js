@@ -72,8 +72,8 @@ const SCENES = [
       A(tr, 2.2, 1.0, (s, q) => { s.s *= q > 0 ? ease.back(q) : 0; s.o *= q > 0 ? 1 : 0; });
       say(T('By day 30, you won\'t just have a new tool.\nYou\'ll have the beginning of a new culture.', 'En el día 30 no solo tendrás una herramienta nueva.\nTendrás el inicio de una nueva cultura.'), 1700, 3.0, C.navy, 40);
   } },
-  { dur: 5.0, bg: C.sky, app: { clip: 'landing', st: { en: 37.0, es: 33.5 } }, build() {
-      appScene(T('Ready to begin?', '¿Listo para empezar?'));
+  { dur: 4.4, bg: C.sky, app: { clip: 'crews', st: { en: 3.6, es: 3.8 } }, build() {
+      appScene(T('Ready to begin?\nCreate your crew.', '¿Listo para empezar?\nCrea tu equipo.'));
   } },
   { dur: 5.6, bg: C.coral, build() {
       logoBlock(700, 0.3, 1.1);

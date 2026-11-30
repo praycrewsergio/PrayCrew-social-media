@@ -53,7 +53,7 @@ const SCENES = [
         A(cf, 2.0 + (i % 6) * 0.08, 2.5, (s, q) => { s.ty += 900 * q; s.r += 360 * q * (i % 2 ? 1 : -1); s.o *= q > 0 && q < 1 ? 1 : 0; }); }
       say(T('Mark it answered, thank God together,\nand celebrate with them.', 'Márcala como contestada, den gracias\na Dios juntos y celebren con ella.'), 1300, 2.6, C.white, 48);
   } },
-  { dur: 4.4, bg: C.sky, app: { clip: 'remember', st: { en: 11.1, es: 11.1 } }, build() {
+  { dur: 4.4, bg: C.sky, app: { clip: 'remember', st: { en: 19.0, es: 19.5 } }, build() {
       appScene(T('With permission, it becomes\na testimony for your church.', 'Con su permiso, se convierte en\nun testimonio para tu iglesia.'));
   } },
   { dur: 5.8, bg: C.cream, build() {
