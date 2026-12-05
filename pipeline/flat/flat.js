@@ -1,7 +1,7 @@
 // Flat 2D motion-graphics engine (SVG, frame-accurate via setTime). Same page API as the doodle engine:
 // buildScene(i, lang) -> {dur, app}, setTime(t), sceneCount().
 const NS = 'http://www.w3.org/2000/svg';
-const W = 1080, H = 1920;
+const W = window.VW || 1080, H = window.VH || 1920;
 const C = {
   navy: '#1E3A5F', blue: '#3D7DD8', sky: '#D6E8FA', cream: '#FFF6EA', peach: '#F7B994', coral: '#EF6F5E',
   mustard: '#F5C453', mint: '#6CC7A8', lav: '#B9A7E8', white: '#FFFFFF', ink: '#1E2B38', slate: '#E6EAF0', grey: '#9AA6B2',

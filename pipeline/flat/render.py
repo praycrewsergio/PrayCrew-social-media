@@ -8,10 +8,11 @@ FPS = 30
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS)]
 WIN = dict(x=240, y=520, w=600, h=1220)
 PAGE = os.environ.get("PAGE", "index.html")
+VW, VH = map(int, os.environ.get("VIEW", "1080x1920").split("x"))
 
 def page_ctx(p):
     b = p.chromium.launch()
-    pg = b.new_page(viewport={"width": 1080, "height": 1920})
+    pg = b.new_page(viewport={"width": VW, "height": VH})
     pg.goto("file://" + os.path.join(HERE, PAGE)); pg.wait_for_function("document.fonts.ready.then(()=>true)")
     for w in (600, 700, 800): pg.evaluate(f"document.fonts.load('{w} 60px Poppins', 'Aáéíóúñ¿¡')")
     return b, pg
@@ -78,8 +79,8 @@ def full(lang, out):
             parts.append(scene_file(pg, i, lang, tmp)); print("scene", i, flush=True)
         b.close()
     end = os.path.join(tmp, "z_end.mp4")
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", "6", "-i", f"{ASSETS}/endcard_{lang}.mp4", "-vf", "scale=1080:1920,setsar=1,fps=30,format=yuv420p", *ENC, end], check=True)
-    parts.append(end)
+    if not os.environ.get("NOEND"): subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", "6", "-i", f"{ASSETS}/endcard_{lang}.mp4", "-vf", "scale=1080:1920,setsar=1,fps=30,format=yuv420p", *ENC, end], check=True)
+    if not os.environ.get("NOEND"): parts.append(end)
     lst = os.path.join(tmp, "l.txt"); open(lst, "w").write("".join(f"file '{x}'\n" for x in parts))
     joined = os.path.join(tmp, "j.mp4")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined], check=True)
