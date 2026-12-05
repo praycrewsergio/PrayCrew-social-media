@@ -46,22 +46,28 @@ const SCENES = [
       hearts([[230, 420], [1690, 400]], 1.8);
   } },
   { dur: 8.0, bg: C.cream, build() {
-      hd('Every week, students and alumni\nshare what they\'re carrying.', 190, { size: 64 });
-      named(SARAH, 380, 900, 1.25, 'Sarah', 0.4, C.navy);
-      const ph = miniPhone(530, 760, 0.8); pop(ph, 0.7);
-      const card = reqCard(640, 470, 640, '"Please pray for my mom.\nShe has surgery Friday."', 1.2, { h: 240, size: 38 });
-      const dr = node(null, 1500, 820); rect(1310, 640, 380, 330, 26, '#8A6A4E', dr); rect(1340, 670, 320, 120, 16, '#A07E60', dr); rect(1460, 715, 80, 22, 11, '#5f4634', dr);
-      rect(1340, 815, 320, 120, 16, '#A07E60', dr); rect(1460, 860, 80, 22, 11, '#5f4634', dr); fadeIn(dr, 0.6);
-      A(card, 3.6, 1.2, (s, q) => { const e = ease.inout(q); s.tx += 560 * e; s.ty += 260 * e; s.s *= 1 - 0.75 * e; s.o *= 1 - Math.max(0, (q - 0.75) / 0.25); });
-      sub('A form. A card. An email.', 1020, 4.6, { color: C.grey, size: 40 });
+      hd('Today, students and alumni can already\nsend prayer requests on the DBU website.', 170, { size: 60 });
+      browser(140, 330, 720, 520, 'DBU website  ·  Prayer', 0.4);
+      const f = node(null, 500, 600); text('Prayer request', 500, 460, { size: 38, color: C.navy }, f);
+      [500, 580].forEach(y => rect(220, y, 560, 58, 14, C.slate, f)); rect(220, 660, 560, 90, 14, C.slate, f);
+      text('Please pray for my mom. She has surgery Friday.', 240, 715, { size: 22, weight: 600, color: C.ink, anchor: 'start', maxW: 520 }, f); fadeIn(f, 0.7);
+      const btn = node(null, 500, 795); rect(390, 768, 220, 56, 28, C.blue, btn); text('Submit', 500, 797, { size: 28, color: C.white, middle: true }, btn); pop(btn, 1.0);
+      A(btn, 2.0, 0.3, (s, q) => { s.s *= 1 - 0.12 * Math.sin(q * Math.PI); });
+      const ar = node(null, 980, 590); path('M900 590 L1050 590', 'none', ar, { stroke: C.grey, 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-dasharray': '4 18' }); slide(ar, 2.4, -40, 0);
+      const em = node(null, 1440, 590); rect(1100, 400, 680, 380, 30, C.white, em, { stroke: '#c9d4e0', 'stroke-width': 4 });
+      rect(1150, 450, 90, 64, 10, C.grey, em); path('M1150 450 L1195 490 L1240 450', 'none', em, { stroke: C.white, 'stroke-width': 6, 'stroke-linejoin': 'round' });
+      text('no-reply@', 1270, 495, { size: 30, weight: 600, color: C.grey, anchor: 'start' }, em);
+      text('"Thank you. Your prayer\nrequest has been received."', 1150, 600, { size: 36, weight: 600, color: C.ink, anchor: 'start', maxW: 590 }, em); slide(em, 2.8, 0, 60);
+      tag('Automated email', 1440, 740, C.grey, 3.6, C.white, 30);
+      sub('And that\'s usually where the story ends.', 990, 4.8, { color: C.grey, size: 44 });
   } },
   { dur: 7.5, bg: C.slate, build() {
-      hd('But if no one follows up…', 170, { size: 72 });
-      named(SARAH, 520, 900, 1.3, '', 0.3);
-      const b = bubble(560, 330, 560, 120, '"Did anyone pray for me?"', { tail: 'left', size: 40 }); pop(b, 1.0); float(b, 6, 2.6);
+      hd('But an automated email doesn\'t create impact.', 170, { size: 66 });
+      named(SARAH, 520, 900, 1.3, 'Sarah', 0.3);
+      const b = bubble(560, 330, 640, 120, '"Did anyone actually pray for me?"', { tail: 'left', size: 38 }); pop(b, 1.0); float(b, 6, 2.6);
       ['Day 1', 'Day 3', 'Day 7'].forEach((d, k) => { const x = 1080 + k * 230, g = node(null, x, 560); rect(x - 95, 470, 190, 190, 26, C.white, g);
-        text(d, x, 540, { size: 36, color: C.navy }, g); text('0 replies', x, 610, { size: 28, weight: 600, color: C.grey }, g); pop(g, 1.6 + k * 0.5); });
-      sub('…the request was received,\nbut it didn\'t create impact in her life.', 820, 3.4, { x: 1310, size: 44, maxW: 900 });
+        text(d, x, 540, { size: 36, color: C.navy }, g); text('No follow-up', x, 610, { size: 26, weight: 600, color: C.grey }, g); pop(g, 1.6 + k * 0.5); });
+      sub('The request was received, but no one followed up.\nShe never knew if anyone prayed.', 820, 3.4, { x: 1310, size: 40, maxW: 900 });
   } },
   { dur: 9.0, bg: C.sky, build() {
       hd('When we follow up until God answers…', 160, { size: 68 });
