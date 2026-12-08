@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Poppins';font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:'Poppins';font-weight:600;src:url(node_modules/@fontsource/poppins/files/poppins-latin-ext-600-normal.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:'Poppins';font-weight:700;src:url(node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2)}
+@font-face{font-family:'Poppins';font-weight:700;src:url(node_modules/@fontsource/poppins/files/poppins-latin-ext-700-normal.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:'Poppins';font-weight:800;src:url(node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:'Poppins';font-weight:800;src:url(node_modules/@fontsource/poppins/files/poppins-latin-ext-800-normal.woff2);unicode-range:U+0100-024F}
+:root{--navy:#1E3A5F;--blue:#3D7DD8;--sky:#D6E8FA;--cream:#FFF6EA;--coral:#EF6F5E;--mint:#6CC7A8;--mustard:#F5C453;--ink:#1E2B38}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Poppins;color:var(--navy)}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 110px}
+.tag{font-weight:700;font-size:30px;letter-spacing:3px;text-transform:uppercase;opacity:.8;margin-bottom:28px}
+h1{font-weight:800;font-size:92px;line-height:1.08;margin:0 0 40px}
+h2{font-weight:800;font-size:72px;line-height:1.1;margin:0 0 50px}
+p{font-weight:600;font-size:40px;line-height:1.4;margin:0}
+.req{background:#fff;border-left:12px solid var(--coral);border-radius:24px;padding:30px 40px;margin:60px 0 0;width:720px}
+.req b{display:block;color:var(--coral);font-size:28px;font-weight:700}
+.req span{font-size:44px;font-weight:600;color:var(--ink)}
+.swipe{position:absolute;bottom:70px;right:90px;font-weight:700;font-size:32px;opacity:.85}
+.pg{position:absolute;bottom:70px;left:110px;font-weight:700;font-size:28px;opacity:.6}
+.row{display:flex;align-items:center;background:#fff;border-radius:28px;padding:26px 32px;margin-bottom:22px;font-weight:700;font-size:40px;color:var(--navy);line-height:1.2}
+.num{flex:none;width:76px;height:76px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:32px;margin-right:30px}
+.inc{display:flex;align-items:center;margin-bottom:40px;font-weight:800;font-size:52px}
+.ic{width:140px;height:140px;border-radius:32px;margin-right:44px;display:flex;align-items:center;justify-content:center;font-size:70px;color:#fff}
+.chips{display:flex;gap:20px;flex-wrap:wrap;margin-top:40px}
+.chip{background:var(--navy);color:#fff;border-radius:60px;padding:16px 34px;font-weight:700;font-size:34px}
+.url{white-space:nowrap;background:#fff;color:var(--navy);border-radius:70px;padding:24px 40px;font-weight:800;font-size:42px;display:inline-block;margin:30px 0}
+.c{align-items:center;text-align:center;padding:0 60px}
+</style></head><body>
+<div id="root"></div>
+<script>
+const LANG = new URLSearchParams(location.search).get('lang') || 'en';
+const T = (en, es) => LANG === 'es' ? es : en;
+const EPS = {en:['Why culture beats technology','The pastor\'s role','The key to a culture of intentional prayer','Equipping your prayer warriors','Protecting trust','Inviting people to share','Walking with someone until the end','When the answer isn\'t what we hoped','Share what God is doing','A crew for every ministry','Praying beyond your walls','Caring for the people who pray','Your prayer culture health check','Your first 30 days'],
+ es:['Por qué la cultura le gana a la tecnología','El papel del pastor','La clave de una cultura de oración intencional','Equipa a tus guerreros de oración','Proteger la confianza','Invita a la gente a compartir','Caminar con alguien hasta el final','Cuando la respuesta no es la esperada','Comparte lo que Dios está haciendo','Un equipo para cada ministerio','Orar más allá de tus paredes','Cuida a quienes oran','Revisa la salud de tu cultura de oración','Tus primeros 30 días']}[LANG];
+const N = 6, swipe = T('Swipe →', 'Desliza →');
+const part = (i, bg, col, tag, title, a, b) => `<div class="s" style="background:${bg}"><div class="tag" style="color:${col}">${tag}</div><h2>${title}</h2>` +
+  EPS.slice(a, b).map((e, k) => `<div class="row"><div class="num" style="background:${col}">${String(a + k + 1).padStart(2, '0')}</div>${e}</div>`).join('') +
+  `<div class="pg">${i}/${N}</div><div class="swipe" style="color:${col}">${swipe}</div></div>`;
+const slides = [
+  `<div class="s" style="background:var(--navy);color:#fff"><div class="tag" style="color:var(--mustard)">${T('Free video series', 'Serie de videos gratuita')}</div>
+   <h1>${T('Receiving a prayer request is just the beginning.', 'Recibir una petición de oración es solo el comienzo.')}</h1>
+   <p>${T('14 short episodes on building a culture of intentional prayer in your church.', '14 episodios cortos para construir una cultura de oración intencional en tu iglesia.')}</p>
+   <div class="req"><b>${T('Prayer request', 'Petición de oración')}</b><span>${T('"Please pray for my mom."', '"Oren por mi mamá."')}</span></div>
+   <div class="pg">1/${N}</div><div class="swipe" style="color:var(--mustard)">${swipe}</div></div>`,
+  part(2, 'var(--cream)', 'var(--coral)', T('Part 1', 'Parte 1'), T('Lay the foundation', 'Pon el fundamento'), 0, 5),
+  part(3, 'var(--sky)', 'var(--blue)', T('Part 2', 'Parte 2'), T('Put it into practice', 'Llévalo a la práctica'), 5, 9),
+  part(4, 'var(--cream)', 'var(--mint)', T('Part 3', 'Parte 3'), T('Grow and sustain', 'Crece y sostén'), 9, 14),
+  `<div class="s" style="background:var(--sky)"><h2>${T('Every episode includes', 'Cada episodio incluye')}</h2>
+   <div class="inc"><div class="ic" style="background:var(--coral)">▶</div>${T('A short video', 'Un video corto')}</div>
+   <div class="inc"><div class="ic" style="background:var(--blue)">☰</div>${T('An article', 'Un artículo')}</div>
+   <div class="inc"><div class="ic" style="background:var(--mint)">✓</div>${T('A free checklist', 'Una lista gratuita')}</div>
+   <div class="chips"><span class="chip">${T('Free', 'Gratis')}</span><span class="chip">${T('No registration', 'Sin registro')}</span><span class="chip">English &amp; Español</span></div>
+   <div class="pg">5/${N}</div><div class="swipe" style="color:var(--blue)">${swipe}</div></div>`,
+  `<div class="s c" style="background:var(--coral);color:#fff"><img src="media/logo_icon.png" style="width:170px;height:170px;border-radius:38px;margin-bottom:24px">
+   <div style="font-weight:800;font-size:56px;margin-bottom:70px">PrayCrew</div>
+   <h2 style="margin-bottom:10px">${T('Start with Episode 1', 'Empieza con el Episodio 1')}</h2>
+   <div class="url">praycrew.com/culture-of-prayer</div>
+   <p style="color:var(--navy);font-weight:700">${T('Link in bio · Save this and share it with your prayer team', 'Enlace en la bio · Guárdalo y compártelo con tu equipo de oración')}</p>
+   <div class="pg" style="opacity:.8">6/${N}</div></div>`];
+document.getElementById('root').innerHTML = slides.join('');
+</script></body></html>

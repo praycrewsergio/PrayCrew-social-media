@@ -6,7 +6,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = "/home/claude/praycrew-social-media"
-SCRATCH = "/tmp/claude-0/-home-claude/f034a200-8395-54cc-8734-f5041c3e2e6a/scratchpad"
+SCRATCH = "/home/claude/promo"
 ap = argparse.ArgumentParser(); ap.add_argument("ep", type=int); ap.add_argument("mode")
 ap.add_argument("--peak", type=int, default=None); ap.add_argument("--drop", type=int, default=None); ap.add_argument("--mood", default="warm")
 ap.add_argument("--lang", default="en")
