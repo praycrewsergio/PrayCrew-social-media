@@ -40,7 +40,7 @@ const SCENES = [
       const z = node(null, 540, 920); rect(490, 908, 100, 24, 12, C.navy, z); [0, 1, 2, 3].forEach(i => rect(500 + i * 22, 900, 8, 40, 3, C.mustard, z)); pop(z, 1.2);
       const g = node(null, 540, 1420); rect(110, 1300, 860, 240, 40, C.mustard, g);
       text(T('What\'s shared in prayer\nstays in prayer.', 'Lo que se comparte en oración\nse queda en oración.')[LANG], 540, 1395, { size: 58, color: C.navy, maxW: 800 }, g); pop(g, 1.8);
-      say(T('Not even as "something to pray for."', 'Ni siquiera como "algo por qué orar".'), 1660, 2.8, C.white, 44, 600);
+      say(T('Not even as "something to pray for."', 'Ni siquiera como "algo por lo que orar".'), 1660, 2.8, C.white, 44, 600);
   } },
   { dur: 6.4, bg: C.cream, build() {
       cap(T('When God answers, celebrate it.\nBut always ask first.', 'Cuando Dios responda, celébralo.\nPero siempre pide permiso.'), false, 260);
