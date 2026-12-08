@@ -86,7 +86,7 @@ function layoutScene(info, isLast) {
   }
   // 5) app recording window follows the frame
   if (info.app && map) {
-    const src = info.app.win || (info.app.image ? PORTAL.win : WINB), even = v => 2 * Math.round(v / 2);
+    const src = info.app.win || (info.app.image ? PORTAL.win : { x: 240, y: 520, w: 600, h: 1220 }), even = v => 2 * Math.round(v / 2);
     info.app.win = { x: Math.round(map.ox + src.x * map.k), y: Math.round(map.oy + src.y * map.k), w: even(src.w * map.k), h: even(src.h * map.k) };
     info.app.radius = Math.round((info.app.radius || (info.app.image ? PORTAL.radius : 44)) * map.k);
   }
