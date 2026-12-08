@@ -5,8 +5,8 @@
 //   - the remaining illustration is scaled to fit the right panel (or centered, when there is no text),
 //   - app recordings are re-positioned to follow their phone/laptop frame.
 const LW = 1920, LH = 1080, TAIL = 3.53;            // TAIL: music ring-out that used to sit under the vertical endcard
-const COL = { x: 140, w: 800, top: 90, bot: 990 };
-const PANEL = { x: 1010, y: 60, w: 830, h: 960 };
+const COL = { x: 130, w: 840, top: 80, bot: 1000 };
+const PANEL = { x: 1030, y: 50, w: 820, h: 980 };
 const FULL = { x: 120, y: 70, w: 1680, h: 940 };
 let TXT = [], TROOT = null, VROOT = null, WIPE_DUR = null, SVG_BG = null;
 
@@ -36,6 +36,14 @@ if (typeof say === 'function') say = function (o, y, t0, color = C.navy, size = 
   return capture('p', tx(o), y, { size, color, weight }, t0);
 };
 
+function wrap(str, size, weight, maxW) { // keep the author's line breaks, add more where a line is too wide
+  const m = el('text', { 'font-family': 'Poppins', 'font-weight': weight, 'font-size': size }, svg), out = [];
+  const w = t => { m.textContent = t; return m.getComputedTextLength(); };
+  String(str).replace(/([^.?!…:"”])\n/g, '$1 ').split('\n').forEach(line => { let cur = '';
+    line.split(' ').forEach(word => { const nx = cur ? cur + ' ' + word : word; if (cur && w(nx) > maxW) { out.push(cur); cur = word; } else cur = nx; });
+    out.push(cur); });
+  m.remove(); return out.join('\n');
+}
 function layoutScene(info, isLast) {
   setTime(Math.max(0, info.dur - 0.6));
   // 1) header band items (series tag, step badges) -> top of the text column
@@ -52,8 +60,9 @@ function layoutScene(info, isLast) {
   const cx = center ? LW / 2 : COL.x, maxW = center ? 1500 : COL.w;
   TXT.sort((a, b) => a.y - b.y);
   TXT.forEach(it => {
-    const sz = it.kind === 'h' ? Math.min(84, Math.max(60, it.o.size)) : Math.min(56, Math.max(40, it.o.size));
-    text(it.str, cx, 0, { size: sz, color: it.o.color || C.navy, weight: it.o.weight || (it.kind === 'h' ? 800 : 700),
+    const sz = it.kind === 'h' ? Math.min(90, Math.max(72, it.o.size + 6)) : Math.min(60, Math.max(50, it.o.size + 6));
+    const wt = it.o.weight || (it.kind === 'h' ? 800 : 700);
+    text(wrap(it.str, sz, wt, maxW), cx, 0, { size: sz, color: it.o.color || C.navy, weight: it.o.weight || (it.kind === 'h' ? 800 : 700),
       anchor: center ? 'middle' : 'start', maxW, lh: it.o.lh }, it.g);
     it.g._st = { px: cx, py: 0 };
   });
@@ -89,5 +98,6 @@ function layoutScene(info, isLast) {
 const _buildScene = buildScene;
 buildScene = function (i, lang) {
   const info = _buildScene(i, lang);
+  if (typeof DUR_OVERRIDE !== 'undefined' && DUR_OVERRIDE[lang]) info.dur = Math.max(info.dur, DUR_OVERRIDE[lang][i]);
   return layoutScene(info, i === sceneCount() - 1);
 };

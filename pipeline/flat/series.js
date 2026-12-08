@@ -3,7 +3,7 @@ const T = (en, es) => ({ en, es });
 const WINB = { x: 240, y: 520, w: 600, h: 1220 };
 const PORTAL = { image: 'media/portal.png', zoom: [[0, 0, 1657, 936], [0, 60, 1100, 621]], win: { x: 100, y: 760, w: 880, h: 496 }, radius: 12 };
 const SERIES = T('Building a culture of intentional prayer', 'Construyendo una cultura de oración intencional');
-const TAGLINE = T('Intentional prayer means\nwe believe with them.', 'Orar con intención es\ncreer junto con ellos.');
+const TAGLINE = T('Intentional prayer means\nwe believe with them.', 'La oración intencional significa\nque creemos junto con ellos.');
 // recurring cast (fictional)
 const DANIEL = { skin: 1, hair: 2, shirt: 1, style: 'short' };
 const MARIA = { skin: 2, hair: 0, shirt: 0, style: 'long' };
