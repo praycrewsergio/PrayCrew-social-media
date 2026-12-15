@@ -12,14 +12,15 @@ if mode == "vo":
         if line: au, sr = k.create(line, voice="am_michael", speed=0.92, lang="en-us"); au = au / np.abs(au).max() * 0.9
         else: au, sr = np.zeros(1), 24000
         clips.append(au)
-    d = [round(max(4.0, LEAD + len(c) / sr + PAD), 2) for c in clips]; d[-1] = 6.0
+    MINS = {13: 18.5, 14: 8.0, len(clips) - 1: 7.0}
+    d = [round(max(MINS.get(i, 4.0), LEAD + len(c) / sr + PAD), 2) for i, c in enumerate(clips)]
     track = np.zeros(int((sum(d) + TAIL) * sr) + sr); t = 0
     for c, di in zip(clips, d): s0 = int((t + LEAD) * sr); track[s0:s0 + len(c)] += c; t += di
     sf.write(str(HERE / "vo/gala_en.wav"), track, sr)
     (HERE / "vo/gala_durs.js").write_text("const GALA_DURS = " + json.dumps(d) + ";\n")
     print("total", round(sum(d) + TAIL, 1), d); sys.exit()
 head = open(HERE / "index_dbu.html").read().split("<script")[0]
-(HERE / "index_gala.html").write_text(head + "<script>window.VW=1920;window.VH=1080;</script>" + "".join(f'<script src="{s}"></script>' for s in ["flat.js", "series.js", "vo/gala_durs.js", "gala.js"]) + "</head><body></body></html>\n")
+(HERE / "index_gala.html").write_text(head + "<script>window.VW=1920;window.VH=1080;</script>" + "".join(f'<script src="{s}"></script>' for s in ["flat.js", "series.js", "vo/gala_durs.js", "map_data.js", "gala.js"]) + "</head><body></body></html>\n")
 os.environ.update(PAGE="index_gala.html", VIEW="1920x1080", NOEND="1")
 sys.path.insert(0, str(HERE)); import render
 from playwright.sync_api import sync_playwright

@@ -4,7 +4,7 @@ const CX = W / 2;
 const JOSH = { skin: 2, hair: 2, shirt: 1, style: 'short' };
 const PHWIN = { x: 1250, y: 105, w: 420, h: 854 };
 const APPWIN = { win: PHWIN, radius: 34 };
-const D = (typeof GALA_DURS !== 'undefined') ? GALA_DURS : Array(15).fill(8);
+const D = (typeof GALA_DURS !== 'undefined') ? GALA_DURS : Array(17).fill(8);
 function hd(str, y, o = {}) {
   const x = o.x || CX, g = node(null, x, y);
   text(str, x, y, { size: o.size || 76, color: o.color || C.navy, weight: o.weight || 800, maxW: o.maxW || 1700, anchor: o.anchor }, g);
@@ -140,21 +140,60 @@ const SCENES = [
   { dur: D[12], bg: C.sky, app: Object.assign({ clip: 'groupmetrics', st: { en: 17.5 } }, APPWIN), build() {
       appL('No more\nasking around.', 'Know what your people are carrying,\nconnect with them, and serve them well.');
   } },
-  // 13 – the close
-  { dur: D[13], bg: C.navy, build() {
+  // 13 – God is moving: the movement around the world
+  { dur: D[13], bg: '#14273d', build() {
+      tag('GOD IS MOVING', 250, 150, C.mustard, 0.1, C.navy, 30);
+      const mp = node(null, 1290, 540); el('path', { d: MAP_LAND, fill: '#2a4766' }, mp); fadeIn(mp, 0.2, 1.0);
+      const out = (g, t) => A(g, t, 0.4, (s, p) => { s.o *= 1 - p; });
+      const st = node(null, 380, 520);
+      const n1 = text('0', 110, 400, { size: 140, color: C.white, anchor: 'start' }, st); countUp(n1, 50000, 1.8, 1.6, '+');
+      const l1 = node(null, 110, 470); text('prayers', 116, 470, { size: 44, weight: 600, color: C.sky, anchor: 'start' }, l1); fadeIn(l1, 1.9);
+      const st2 = node(null, 380, 640); const n2 = text('0', 110, 680, { size: 140, color: C.white, anchor: 'start' }, st2); countUp(n2, 200, 4.2, 1.2, '+'); fadeIn(st2, 4.1, 0.3);
+      const l2 = node(null, 110, 750); text('prayer groups', 116, 750, { size: 44, weight: 600, color: C.sky, anchor: 'start' }, l2); fadeIn(l2, 4.3);
+      fadeIn(st, 1.7, 0.3); [st, st2, l1, l2].forEach(g => out(g, 6.4));
+      const CONT = [['america', 'The Americas', '#6EC1F2', 6.9, 10.1], ['europe', 'Europe', C.coral, 10.3, 11.5], ['africa', 'Africa', C.mustard, 11.7, 12.9],
+        ['asia', 'Asia', C.lav, 13.1, 14.3], ['oceania', 'Oceania', C.mint, 14.5, 15.6]];
+      const ORDER = { america: ['United States', 'Canada', 'Mexico', 'Honduras', 'Costa Rica', 'Panama', 'Puerto Rico', 'Venezuela', 'Dominican Republic', 'Colombia', 'Ecuador', 'Peru', 'Brazil', 'Paraguay', 'Argentina'] };
+      CONT.forEach(([k, label, col, t0, t1]) => {
+        const g = node(null, 380, 500); text(label, 110, 330, { size: 58, color: col, anchor: 'start' }, g);
+        const names = ORDER[k] || MAP_PTS[k].map(p => p[0]);
+        names.forEach((n, j) => { const two = names.length > 8, cx = two && j >= 8 ? 400 : 110, y = 420 + (two ? j % 8 : j) * 54;
+          text(n, cx, y, { size: two ? 32 : 46, weight: 700, color: C.white, anchor: 'start' }, g); });
+        fadeIn(g, t0, 0.35); if (k !== 'oceania') out(g, t1); else out(g, t1);
+        MAP_PTS[k].forEach(([n, x, y], j) => { const d = node(null, x, y); circ(x, y, 24, col, d, { opacity: 0.28 }); circ(x, y, 9, col, d);
+          pop(d, t0 + 0.15 + j * 0.09); pulse(d, t0 + 0.8 + j * 0.09, 0.12, 1.6); });
+      });
+      const fin = node(null, 380, 560);
+      text('22 countries', 110, 400, { size: 96, color: C.white, anchor: 'start' }, fin);
+      text('5 continents', 110, 510, { size: 96, color: C.mustard, anchor: 'start' }, fin);
+      text('50,000+ prayers', 116, 640, { size: 44, weight: 600, color: C.sky, anchor: 'start' }, fin);
+      text('200+ prayer groups', 116, 710, { size: 44, weight: 600, color: C.sky, anchor: 'start' }, fin);
+      fadeIn(fin, 15.9, 0.5);
+      sub('It\'s a movement of intentional prayer.', 1010, 15.9, { x: 1290, size: 40, color: C.white, weight: 700, maxW: 1100 });
+  } },
+  // 14 – the verse
+  { dur: D[14], bg: C.sky, build() {
+      const q = node(null, CX, 230); text('“', CX, 300, { size: 260, color: C.mustard }, q); pop(q, 0.2);
+      hd('Carry one another’s burdens, and in this way\nyou will fulfill the law of Christ.', 520, { size: 74, t0: 0.5, maxW: 1600 });
+      sub('Galatians 6:2', 780, 2.6, { size: 50, color: C.coral, weight: 800 });
+      hearts([[300, 860], [1620, 860]], 3.2);
+  } },
+  // 15 – the close
+  { dur: D[15], bg: C.navy, build() {
       hd('Technology is a tool.', 300, { size: 96, color: C.white, t0: 0.4 });
       hd('Culture is the calling.', 440, { size: 96, color: C.mustard, t0: 1.9 });
       hd('Intentional prayer means\nwe believe with them.', 720, { size: 70, color: C.white, weight: 700, t0: 4.0 });
       hearts([[230, 380], [1690, 360], [300, 860], [1620, 880]], 2.6);
   } },
-  // 14 – end card: logo + stores
-  { dur: D[14] + 3.53, bg: C.white, build() {
-      const ic = node(null, 600, 430); el('image', { href: 'media/logo_icon.png', x: 430, y: 260, width: 340, height: 340 }, ic); pop(ic, 0.3, 0.6);
-      hd('PrayCrew', 780, { x: 600, size: 110, color: C.navy, t0: 0.7 });
-      hd('Available on', 360, { x: 1340, size: 72, color: C.navy, t0: 1.2, maxW: 900 });
-      const ap = node(null, 1340, 540); el('image', { href: 'media/badge_apple.png', x: 1140, y: 440, width: 400, height: 124 }, ap);
-      el('image', { href: 'media/badge_google.png', x: 1131, y: 590, width: 418, height: 129 }, ap); slide(ap, 1.6, 0, 50);
-      sub('praycrew.com', 820, 2.2, { x: 1340, size: 48, color: C.blue, weight: 800 });
+  // 16 – end card: join the movement + stores
+  { dur: D[16] + 3.53, bg: C.white, build() {
+      const ic = node(null, 560, 430); el('image', { href: 'media/logo_icon.png', x: 390, y: 260, width: 340, height: 340 }, ic); pop(ic, 0.3, 0.6);
+      hd('PrayCrew', 780, { x: 560, size: 110, color: C.navy, t0: 0.7 });
+      hd('Join the movement.', 230, { x: 1330, size: 80, color: C.navy, t0: 0.6, maxW: 1000 });
+      sub('Bring a culture of intentional prayer\nto your church or ministry.', 380, 1.4, { x: 1330, size: 42, color: C.navy, maxW: 1000 });
+      const ap = node(null, 1330, 620); el('image', { href: 'media/badge_apple.png', x: 1130, y: 510, width: 400, height: 124 }, ap);
+      el('image', { href: 'media/badge_google.png', x: 1121, y: 655, width: 418, height: 129 }, ap); slide(ap, 2.6, 0, 50);
+      sub('praycrew.com', 900, 3.0, { x: 1330, size: 54, color: C.blue, weight: 800 });
   } },
 ];
 const V = build(SCENES);
