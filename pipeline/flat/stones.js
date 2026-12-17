@@ -50,6 +50,15 @@ function pile(t0, step, labelled) {
   }));
 }
 
+// twelve men: short or curly hair only, some with beards
+const MEN = [[0,1,0,'short',1],[2,2,1,'curly',1],[4,3,2,'short',1],[3,2,3,'curly',1],[1,0,6,'short',1],[5,5,7,'short',1],
+  [0,3,1,'curly',1],[2,0,0,'short',1],[1,5,3,'curly',1],[4,1,6,'short',1],[3,2,2,'short',1],[5,0,7,'curly',1]]
+  .map(([skin,hair,shirt,style,b]) => ({ skin, hair, shirt, style, beard: !!b }));
+function beard(x, y, s, col, p) {
+  const S = v => v * s;
+  path(`M${x - S(58)} ${y - S(200)} Q${x - S(62)} ${y - S(122)} ${x} ${y - S(116)} Q${x + S(62)} ${y - S(122)} ${x + S(58)} ${y - S(200)} Q${x + S(44)} ${y - S(160)} ${x + S(24)} ${y - S(156)} Q${x} ${y - S(170)} ${x - S(24)} ${y - S(156)} Q${x - S(44)} ${y - S(160)} ${x - S(58)} ${y - S(200)} Z`, col, p);
+  path(`M${x - S(14)} ${y - S(150)} Q${x} ${y - S(141)} ${x + S(14)} ${y - S(150)}`, 'none', p, { stroke: '#f3e6d8', 'stroke-width': S(5), 'stroke-linecap': 'round' });
+}
 const SCENES = [
   // 0 – look back and give thanks
   S(0, C.cream, function () {
@@ -74,7 +83,7 @@ const SCENES = [
   S(2, SAND, function () {
     cap(T('"Take twelve stones from\nthe middle of the river."', '"Tomen doce piedras\nde en medio del río."'), false, 260, 66);
     for (let k = 0; k < 12; k++) { const c = k % 4, r = Math.floor(k / 4), x = 210 + c * 220, y = 900 + r * 300;
-      const g = node(null, x, y); person(x, y, 0.62, k % LOOKS.length, g); stone(x + 34, y - 150, 52, 32, k, g); slide(g, 0.6 + k * 0.16, 0, 120, 0.7); }
+      const g = node(null, x, y); const L = MEN[k]; person(x, y, 0.62, L, g); if (L.beard) beard(x, y, 0.62, HAIRS[L.hair], g); stone(x + 34, y - 150, 52, 32, k, g); slide(g, 0.6 + k * 0.16, 0, 120, 0.7); }
   }),
   // 3 – Joshua 4:6–7
   S(3, DARK, function () {
