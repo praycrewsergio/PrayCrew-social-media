@@ -12,7 +12,7 @@ if mode == "vo":
         if line: au, sr = k.create(line, voice="am_michael", speed=0.92, lang="en-us"); au = au / np.abs(au).max() * 0.9
         else: au, sr = np.zeros(1), 24000
         clips.append(au)
-    MINS = {7: 5.0, 8: 7.5, 9: 10, 10: 9, 13: 11, 14: 11, 15: 6.5, 16: 9, 17: 10, 18: 11, 22: 9, 23: 10, 26: 9, 27: 9, 28: 9, 30: 8, len(clips) - 1: 9.0}
+    MINS = {3: 9.5, 8: 5.0, 9: 7.5, 10: 10, 11: 9, 14: 11, 15: 11, 16: 6.5, 17: 9, 18: 10, 19: 11, 23: 9, 24: 10, 27: 9, 28: 9, 29: 9, 31: 8, 1: 9.0, len(clips) - 1: 9.0}
     d = [round(max(MINS.get(i, 4.0), LEAD + len(c) / sr + PAD), 2) for i, c in enumerate(clips)]
     track = np.zeros(int((sum(d) + TAIL) * sr) + sr); t = 0
     for c, di in zip(clips, d): s0 = int((t + LEAD) * sr); track[s0:s0 + len(c)] += c; t += di
@@ -20,7 +20,7 @@ if mode == "vo":
     (HERE / "vo/jn_durs.js").write_text("const JN_DURS = " + json.dumps(d) + ";\n")
     print("total", round(sum(d) + TAIL, 1), d); sys.exit()
 head = open(HERE / "index_dbu.html").read().split("<script")[0]
-(HERE / "index_jn.html").write_text(head + "<script>window.VW=1920;window.VH=1080;</script>" + "".join(f'<script src="{s}"></script>' for s in ["flat.js", "series.js", "vo/jn_durs.js", "jn.js"]) + "</head><body></body></html>\n")
+(HERE / "index_jn.html").write_text(head + "<script>window.VW=1920;window.VH=1080;</script>" + "".join(f'<script src="{s}"></script>' for s in ["flat.js", "series.js", "vo/jn_durs.js", "map_data.js", "jn.js"]) + "</head><body></body></html>\n")
 os.environ.update(PAGE="index_jn.html", VIEW="1920x1080", NOEND="1")
 sys.path.insert(0, str(HERE)); import render
 from playwright.sync_api import sync_playwright
