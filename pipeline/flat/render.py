@@ -46,6 +46,9 @@ def scene_file(pg, i, lang, tmp):
     if app.get("image"):
         src = os.path.join(tmp, f"img{i}.mp4"); image_clip(os.path.join(HERE, app["image"]), app["zoom"], win, dur - 0.45, src)
         cx, cy, cw, chh = 0, 0, win["w"], win["h"]; app = dict(app, st={lang: 0})
+    elif app.get("rec"):  # raw screen recording: segments fitted to the scene, crop to the phone screen
+        src = os.path.join(tmp, f"rec{i}.mp4"); rec_clip(app, dur - 0.45, src)
+        cx, cy, cw, chh = app["crop"]; app = dict(app, st={lang: 0})
     else:
         src = os.path.join(VID, f"feature_{app['clip']}_{lang}.mp4")
     rad = app.get("radius", 44)
@@ -58,6 +61,23 @@ def scene_file(pg, i, lang, tmp):
         f"fade=t=out:st={dur - 0.62:.2f}:d=0.2:alpha=1[c];[2:v]format=gray[m];[c][m]alphamerge[cm];"
         f"[0:v][cm]overlay={win['x']}:{win['y']}:eof_action=pass,format=yuv420p", *ENC, out], check=True)
     return out
+
+def rec_clip(app, cd, out):
+    """Join app['segs'] ([a, b] or [a, b, path]) from app['rec'], speed them up evenly to fit cd seconds
+    (never slower than real time), optionally box a region (app['box'] = [x, y, w, h, from_s]), then hold the last frame."""
+    segs = app["segs"]; total = sum(s[1] - s[0] for s in segs); lead = 0.35
+    sp = max(1.0, total / max(0.5, cd - lead - 0.6))
+    ins = []
+    for sg in segs:
+        ins += ["-ss", f"{sg[0]}", "-t", f"{sg[1] - sg[0]:.3f}", "-i", sg[2] if len(sg) > 2 else app["rec"]]
+    parts = "".join(f"[{k}:v]setpts=PTS-STARTPTS,fps=30,format=yuv420p[s{k}];" for k in range(len(segs)))
+    cat = "".join(f"[s{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[c];"
+    box = ""
+    if app.get("box"):
+        bx, by, bw, bh, bt = app["box"]; box = f",drawbox=x={bx}:y={by}:w={bw}:h={bh}:color=0xF5C453:t=16:enable='gte(t,{bt})'"
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *ins, "-filter_complex",
+        parts + cat + f"[c]setpts=PTS/{sp:.4f},fps=30,tpad=start_mode=clone:start_duration={lead}:stop_mode=clone:stop_duration={cd + 1:.2f},trim=0:{cd:.2f},setpts=PTS-STARTPTS{box}[v]",
+        "-map", "[v]", *ENC, out], check=True)
 
 def image_clip(path, zoom, win, dur, out):
     from PIL import Image
